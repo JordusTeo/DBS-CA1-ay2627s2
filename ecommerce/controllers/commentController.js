@@ -1,5 +1,9 @@
 const commentModel = require("../models/commentModel");
 
+// Treats "", undefined, null input as NULL and database function does the validation instead
+
+const val = (v) => (v === undefined || v === null || v === "" ? null : v);
+
 const createComment = async (req, res) => {
     try {
         const { reviewId, commentText, parentCommentId } = req.body;

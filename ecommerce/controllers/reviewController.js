@@ -1,5 +1,9 @@
 const reviewModel = require("../models/reviewModel");
 
+// Treats "", undefined, null input as NULL and database function does the validation instead
+
+const val = (v) => (v === undefined || v === null || v === "" ? null : v);
+
 const createReview = async (req, res) => {
     try {
         const { productId, rating, reviewText } = req.body;
