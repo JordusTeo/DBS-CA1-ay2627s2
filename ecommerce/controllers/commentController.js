@@ -12,7 +12,8 @@ const createComment = async (req, res) => {
         );
         res.status(201).json({ success: true, message: "Comment posted.", commentId: id });
     } catch (err) {
-        handleDbError(err, res);
+        console.error("Error createComment:", err);
+        res.status(500).json(err);
     }
 };
 
@@ -21,7 +22,8 @@ const getComments = async (req, res) => {
         const comments = await commentModel.getComments(req.params.reviewId, null);
         res.json({ success: true, comments });
     } catch (err) {
-        handleDbError(err, res);
+        console.error("Error getComments:", err);
+        res.status(500).json(err);
     }
 };
 
@@ -33,7 +35,8 @@ const deleteComment = async (req, res) => {
             message: removed > 1 ? `Comment and ${removed - 1} repl${removed === 2 ? "y" : "ies"} deleted.` : "Comment deleted.",
         });
     } catch (err) {
-        handleDbError(err, res);
+        console.error("Error deleteComment:", err);
+        res.status(500).json(err);
     }
 };
 
