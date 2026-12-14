@@ -1,6 +1,6 @@
 const { query } = require("../config/database");
 
-// All validation are done in the controller functions
+// Validation are done in the user-defined functions instead of backend/frontend
 
 const createReview = async (memberId, productId, rating, reviewText) => {
     const result = await query(
