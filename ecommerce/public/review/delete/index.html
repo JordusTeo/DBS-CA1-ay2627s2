@@ -1,0 +1,42 @@
+<!-- Review html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Review – HydroMax Shop</title>
+    <link rel="stylesheet" href="/review/common.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><span>💧</span><span>HydroMax Shop</span></div>
+        <div class="nav-links">
+            <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+            <a href="/product/retrieve" class="nav-link">Products</a>
+            <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="card" style="max-width:420px">
+            <h1>Delete Review</h1>
+            <form id="deleteForm">
+                <div class="form-group" style="margin-bottom:16px">
+                    <label for="reviewId">Review Id</label>
+                    <input type="number" id="reviewId" />
+                </div>
+                <p style="font-size:.85rem;color:#888;margin-bottom:16px">Deleting a review also deletes all comments on
+                    it.</p>
+                <button type="submit" class="btn btn-danger" id="submitBtn">Delete</button>
+            </form>
+        </div>
+    </main>
+
+
+    <script src="/review/delete/script.js"></script>
+</body>
+
+</html>
