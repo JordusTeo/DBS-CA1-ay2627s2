@@ -60,7 +60,8 @@ SELECT setval('public.product_id_seq', 20, true);
 -- SEED: sale_order
 -- ============================================
 INSERT INTO public.sale_order (id, member_id, order_datetime, status) VALUES
-(1,  2,  '2025-01-05 10:30:00', 'COMPLETED'),
+-- Can ONLY review a product after YOUR order is COMPLETED 
+(1,  2,  '2025-01-05 10:30:00', 'COMPLETED'), -- 1, johnsmith : johnsmith bought product 1
 (2,  3,  '2025-01-08 14:15:00', 'COMPLETED'),
 (3,  4,  '2025-01-12 09:00:00', 'COMPLETED'),
 (4,  5,  '2025-01-15 16:45:00', 'COMPLETED'),
@@ -73,14 +74,14 @@ INSERT INTO public.sale_order (id, member_id, order_datetime, status) VALUES
 (11, 12, '2025-02-18 14:00:00', 'COMPLETED'),
 (12, 13, '2025-02-22 10:30:00', 'COMPLETED'),
 (13, 14, '2025-02-25 16:00:00', 'COMPLETED'),
-(14, 2,  '2025-03-01 11:00:00', 'COMPLETED'),
+(14, 2,  '2025-03-01 11:00:00', 'COMPLETED'), -- 14, johnsmith
 (15, 3,  '2025-03-05 13:00:00', 'COMPLETED'),
 (16, 4,  '2025-03-10 09:00:00', 'PACKING'),
 (17, 5,  '2025-03-12 14:30:00', 'PACKING'),
 (18, 6,  '2025-03-15 10:00:00', 'CANCELLED'),
 (19, 7,  '2025-03-18 15:00:00', 'COMPLETED'),
 (20, 8,  '2025-03-20 11:30:00', 'COMPLETED'),
-(21, 2,  '2025-04-01 10:00:00', 'COMPLETED'),
+(21, 2,  '2025-04-01 10:00:00', 'COMPLETED'), -- 21, johnsmith
 (22, 9,  '2025-04-05 14:00:00', 'COMPLETED'),
 (23, 10, '2025-04-08 09:30:00', 'PACKING'),
 (24, 11, '2025-04-10 12:00:00', 'COMPLETED'),
