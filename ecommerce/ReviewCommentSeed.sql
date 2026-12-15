@@ -2,9 +2,15 @@
 -- member id, product id, rating, review text
 
 SELECT create_review(2, 1, 5, 'Awesome'); -- Member 2, product 1 : Johnsmith, Hydromax classic 500ml
--- We are making a review for Johnsmith on product 1
+-- Johnsmith makes a review on product 1
+
+-- SELECT * FROM get_reviews(2); -> Member 2: johnsmith
 
 SELECT create_review(3, 2, 4, 'Keeps my drinks cold all day.'); -- Member 3, product 2 : janetaylor, Hydromax Insulated 750ml
+-- janetaylor makes a review on product 2
+
+-- SELECT * FROM get_reviews(3) -> Member 3: janetaylor
+
 SELECT create_review(3, 7, 5, 'My kid loves it.'); -- Member 3, product 7 : janetaylor, Hydromax Kids 300ml
 SELECT create_review(4, 3, 2, 'Too heavy');
 SELECT create_review(5, 4, 3, 'Slim and fits my bag, but the lid is tight.');

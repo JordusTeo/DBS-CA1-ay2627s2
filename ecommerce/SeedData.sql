@@ -61,27 +61,29 @@ SELECT setval('public.product_id_seq', 20, true);
 -- ============================================
 INSERT INTO public.sale_order (id, member_id, order_datetime, status) VALUES
 -- Can ONLY review a product after YOUR order is COMPLETED 
+-- Can see what each member ordered from the product id in sale_order_item
+
 (1,  2,  '2025-01-05 10:30:00', 'COMPLETED'), -- 1, johnsmith : johnsmith bought product 1
 (2,  3,  '2025-01-08 14:15:00', 'COMPLETED'),
 (3,  4,  '2025-01-12 09:00:00', 'COMPLETED'),
-(4,  5,  '2025-01-15 16:45:00', 'COMPLETED'),
-(5,  6,  '2025-01-20 11:00:00', 'COMPLETED'),
+(4,  5,  '2025-01-15 16:45:00', 'COMPLETED'), -- 4, sarahlee : sarahlee bought product 6
+(5,  6,  '2025-01-20 11:00:00', 'COMPLETED'), 
 (6,  7,  '2025-01-22 13:30:00', 'COMPLETED'),
 (7,  8,  '2025-02-01 10:00:00', 'COMPLETED'),
-(8,  9,  '2025-02-05 15:00:00', 'COMPLETED'),
+(8,  9,  '2025-02-05 15:00:00', 'COMPLETED'), -- 8, lisamei : lisamei bought product 15
 (9,  10, '2025-02-10 09:30:00', 'COMPLETED'),
 (10, 11, '2025-02-14 12:00:00', 'COMPLETED'),
 (11, 12, '2025-02-18 14:00:00', 'COMPLETED'),
 (12, 13, '2025-02-22 10:30:00', 'COMPLETED'),
 (13, 14, '2025-02-25 16:00:00', 'COMPLETED'),
-(14, 2,  '2025-03-01 11:00:00', 'COMPLETED'), -- 14, johnsmith
+(14, 2,  '2025-03-01 11:00:00', 'COMPLETED'),
 (15, 3,  '2025-03-05 13:00:00', 'COMPLETED'),
-(16, 4,  '2025-03-10 09:00:00', 'PACKING'),
+(16, 4,  '2025-03-10 09:00:00', 'PACKING'), -- 16, mikewong : mikewong bought product 4 but packing
 (17, 5,  '2025-03-12 14:30:00', 'PACKING'),
-(18, 6,  '2025-03-15 10:00:00', 'CANCELLED'),
+(18, 6,  '2025-03-15 10:00:00', 'CANCELLED'), -- 18, davidtan : davidtan bought 9 but cancelled
 (19, 7,  '2025-03-18 15:00:00', 'COMPLETED'),
 (20, 8,  '2025-03-20 11:30:00', 'COMPLETED'),
-(21, 2,  '2025-04-01 10:00:00', 'COMPLETED'), -- 21, johnsmith
+(21, 2,  '2025-04-01 10:00:00', 'COMPLETED'),
 (22, 9,  '2025-04-05 14:00:00', 'COMPLETED'),
 (23, 10, '2025-04-08 09:30:00', 'PACKING'),
 (24, 11, '2025-04-10 12:00:00', 'COMPLETED'),
@@ -99,21 +101,21 @@ SELECT setval('public.sale_order_id_seq', 31, true);
 -- SEED: sale_order_item
 -- ============================================
 INSERT INTO public.sale_order_item (id, sale_order_id, product_id, quantity) VALUES
-(1,  1,  1,  2),
+(1,  1,  1,  2), -- 1, johnsmith's order, product 1(Hydromax Classic 500ml) X2
 (2,  1,  5,  1),
 (3,  2,  2,  1),
 (4,  2,  7,  3),
 (5,  3,  3,  1),
 (6,  3,  11, 2),
 (7,  4,  4,  4),
-(8,  4,  6,  1),
+(8,  4,  6,  1), -- 8, sarahlee's order, product 6(Hydromax Tumbler 480ml) X1
 (9,  5,  8,  1),
 (10, 5,  12, 2),
 (11, 6,  9,  1),
 (12, 6,  13, 1),
 (13, 7,  10, 2),
 (14, 7,  14, 1),
-(15, 8,  15, 5),
+(15, 8,  15, 5), -- 15, lisamei's order, product 15(Hydromax Corporate 500ml) X5
 (16, 8,  1,  1),
 (17, 9,  16, 1),
 (18, 9,  2,  2),
@@ -129,9 +131,9 @@ INSERT INTO public.sale_order_item (id, sale_order_id, product_id, quantity) VAL
 (28, 14, 11, 1),
 (29, 15, 2,  2),
 (30, 15, 8,  1),
-(31, 16, 4,  2),
+(31, 16, 4,  2), -- 31, mikewong's order, product 4(Hydromax Slim 350ml) X2 (But still packing)
 (32, 17, 5,  1),
-(33, 18, 9,  1),
+(33, 18, 9,  1), -- 33, davidtan's order, product 9(Hydromax Flask 250ml) X1 (But cancelled)
 (34, 19, 10, 3),
 (35, 19, 15, 2),
 (36, 20, 12, 1),
