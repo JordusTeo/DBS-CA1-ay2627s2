@@ -1,15 +1,52 @@
 # ST0525 DBS CA1 - HydroMax shop
 
+# Tech stack
+- Express.js
+- PostgreSQL
+- JWT + bcrypt
+
 # Basic setup
 
 change directory (cd) into ecommerce folder.
-run npm i to install the node_modules package.
 
-Run CreateDBTable.sql then SeedData.sql for existing tables. Then run ReviewComment.sql and optionally run ReviewCommentSeed.sql for demo reviews.
+### 1. Install dependencies
 
-START THE SERVER
-npm start / npm run dev
-Go to localhost:3000 for the ecommerce website
+npm install
+
+### 2. Create .env.dev file
+
+DATABASE_URL=postgresql://postgres:423423@localhost/CA2?sslmode=disable
+PORT=3000
+JWT_SECRET_KEY=your_jwt_secret_key
+JWT_ALGORITHM=HS256
+
+### 3. Setup database
+
+npm run migration:reset
+npm run seed
+
+```bash
+npm run migration:reset
+```
+
+This reads SQL files
+
+### 4. Run the app
+
+npm run dev
+
+Open http://localhost:3000
+
+## Scripts
+
+npm run dev - Start dev server
+npm run seed - Seed database
+npm run migration:reset - Reset database
+
+## Repository
+
+https://github.com/JordusTeo/DBS-CA1-ay2627s2
+
 
 ## ----------- REVIEW ------------
 
