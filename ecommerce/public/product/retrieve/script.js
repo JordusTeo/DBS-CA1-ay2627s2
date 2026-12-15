@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // =============================================================
 function createComment(reviewId) {
   // TODO: Students to implement this function
+
 }
 
 // =============================================================
@@ -30,8 +31,39 @@ function createComment(reviewId) {
 // 2. Send a DELETE request to /api/comment/delete
 // 3. Display a success or error message
 // =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
+async function createComment(reviewId, parentCommentId) {
+  const inputId = parentCommentId ? `replyText-${parentCommentId}` : `commentText-${reviewId}`;
+  const input = document.getElementById(inputId);
+  try {
+    const data = await api("/api/comment/create", "POST", {
+      reviewId,
+      parentCommentId: parentCommentId || null,
+      commentText: input.value,
+    });
+    if (data.success) {
+      showToast(data.message, "success");
+      await loadProductDetail(currentProductId);
+    } else {
+      showToast(data.message, "error"); // message comes from the database function
+    }
+  } catch (err) {
+    showToast("Failed to post comment. Please try again.", "error");
+  }
+}
+
+async function deleteComment(commentId) {
+  if (!confirm("Delete this comment? Any replies under it will be deleted too.")) return;
+  try {
+    const data = await api("/api/comment/delete", "DELETE", { commentId });
+    if (data.success) {
+      showToast(data.message, "success");
+      await loadProductDetail(currentProductId);
+    } else {
+      showToast(data.message, "error");
+    }
+  } catch (err) {
+    showToast("Failed to delete comment. Please try again.", "error");
+  }
 }
 
 async function loadProducts() {
